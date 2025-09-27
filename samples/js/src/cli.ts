@@ -46,7 +46,7 @@ function generateId(): string { // Renamed for more general use
 // --- State ---
 let currentTaskId: string | undefined = undefined; // Initialize as undefined
 let currentContextId: string | undefined = undefined; // Initialize as undefined
-const serverUrl = process.argv[2] || "http://localhost:41241"; // Agent's base URL
+const serverUrl = process.argv[2] || "http://localhost:41242"; // Agent's base URL
 const client = new A2AClient(serverUrl);
 let agentName = "Agent"; // Default, try to get from agent card later
 
@@ -320,6 +320,7 @@ async function main() {
           console.log(prefix, colorize("yellow", "Received unknown event structure from stream:"), event);
         }
       }
+      // 
       console.log(colorize("dim", `--- End of response stream for this input ---`));
     } catch (error: any) {
       const timestamp = new Date().toLocaleTimeString();
